@@ -1,4 +1,4 @@
-use std::io::{self};
+use std::io::{self, Write};
 
 #[derive(Debug)]
 struct Task {
@@ -18,12 +18,8 @@ fn main() {
 
         let input = user_input_action.trim().parse().expect("Invalid input.");
         match input {
-            1 => {
-                println!("View todos");
-            }
-            2 => {
-                println!("Add a todo");
-            }
+            1 => view_todos(&tasks),
+            2 => add_todo(&mut tasks),
             3 => {
                 println!("Edit a todo");
             }
@@ -61,4 +57,19 @@ fn view_todos(tasks: &Vec<Task>) {
             task.task,
         );
     }
+}
+
+fn add_todo(tasks: &mut Vec<Task>) {
+    println!(" > ");
+    io::stdout().flush().expect("Failed to clear the shell");
+
+    let mut task_input = String::new();
+    io::stdin()
+        .read_line(&mut task_input)
+        .expect("Failed to read the task input");
+
+    tasks.push(Task {
+        task: task_input,
+        is_completed: false,
+    });
 }
