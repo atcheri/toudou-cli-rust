@@ -39,7 +39,7 @@ fn show_intro() {
 }
 
 fn view_tasks(tasks: &Vec<Task>) {
-    if tasks.len() == 0 {
+    if tasks.is_empty() {
         println!("No tasks. Please create one by selecting 1.");
         return;
     }
@@ -57,7 +57,8 @@ fn view_tasks(tasks: &Vec<Task>) {
 }
 
 fn add_task(tasks: &mut Vec<Task>) {
-    println!(" > ");
+    println!("Add a new task");
+    print!(" > ");
     io::stdout().flush().expect("Failed to clear the shell");
 
     let mut task_input = String::new();
@@ -72,7 +73,7 @@ fn add_task(tasks: &mut Vec<Task>) {
 }
 
 fn edit_task(tasks: &mut Vec<Task>) {
-    println!(" > ");
+    print!(" > ");
     io::stdout().flush().expect("Failed to clear the shell");
 
     let mut task_input = String::new();
