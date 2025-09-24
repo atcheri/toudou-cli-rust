@@ -5,3 +5,10 @@ version = 4
 [[package]]
 name = "toudou-cli-rust"
 version = "0.1.0"
+dependencies = [
+ "toudou_core",
+]
+
+[[package]]
+name = "toudou_core"
+version = "0.1.0"
