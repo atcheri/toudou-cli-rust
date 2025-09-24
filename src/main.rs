@@ -21,9 +21,7 @@ fn main() {
             1 => view_tasks(&tasks),
             2 => add_task(&mut tasks),
             3 => edit_task(&mut tasks),
-            4 => {
-                println!("Exit program");
-            }
+            4 => break,
             _ => {
                 println!("Invalid input. Please enter a number between 1 and 4.")
             }
